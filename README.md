@@ -9,6 +9,8 @@
 
 Tell your money what it is for. Wiro makes sure it does exactly that.
 
+**[Visit the site](https://wiro-web.vercel.app)** · **[Watch the video](https://wiro-web.vercel.app/#video)** · [Español](README.es.md)
+
 <br />
 
 <img src="docs/hero.png" alt="Wiro" width="100%" />
@@ -112,13 +114,22 @@ Gartner added programmable money to its *Hype Cycle for Emerging Technologies* i
 
 A bilingual site with seven pages and interactive app mockups built in plain HTML and CSS: no images of the app, every screen is live.
 
-## Team
+## Author
 
-**Group 6** · Research in Technology and Engineering · Universidad El Bosque, Bogotá, Colombia
+**Santiago Pinzón Vásquez**: the Wiro idea, this website, the app mockups and the campaign video.
 
-| | |
-| --- | --- |
-| Santiago Pinzón Vásquez | 
+Research in Technology and Engineering, Universidad El Bosque, Bogotá, Colombia, 2026.
+
+## Run it locally
+
+```bash
+git clone https://github.com/Chocax/wiro-web.git
+cd wiro-web
+npm install
+npm start          # http://localhost:4200
+```
+
+The site switches between English and Spanish from the top bar. Video, folder link, campaign goal and team names live in [`src/app/config.ts`](src/app/config.ts).
 
 <br />
 
