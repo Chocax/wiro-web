@@ -13,11 +13,19 @@ Tell your money what it is for. Wiro makes sure it does exactly that.
 
 <br />
 
-<img src="docs/hero.png" alt="Wiro" width="100%" />
+<a href="https://wiro-web.vercel.app/?lang=en"><img src="docs/split-en.webp" alt="Wiro home page: dragging the bar splits US$500 between rent, groceries and school, and both phones update instantly" width="100%" /></a>
+
+<sub>Drag the bar on the site: both phones update live.</sub>
 
 </div>
 
 <br />
+
+## The video
+
+<a href="https://wiro-web.vercel.app/?lang=en#video"><img src="docs/launch-en.webp" alt="Excerpt from the Wiro launch video" width="100%" /></a>
+
+48 seconds, in [English](public/video/launch-en.mp4) and [Spanish](public/video/launch-es.mp4). The site plays the one for the active language, with the team's campaign video below it.
 
 ## The problem
 
@@ -48,6 +56,14 @@ Send money home and say what each part is for. Rent goes only to the landlord, g
 </td>
 </tr>
 </table>
+
+<br />
+
+### Try to break the rule
+
+Grocery money goes through at the supermarket and is declined at any other store.
+
+<img src="docs/rule-en.webp" alt="One payment approved at the supermarket and another declined at an online store" width="100%" />
 
 <br />
 
@@ -97,6 +113,14 @@ Gartner added programmable money to its *Hype Cycle for Emerging Technologies* i
 | **Merchant fee** | A small fee paid by partner merchants on each purchase made with Wiro. |
 | **Launch funding** | Venture capital and partnerships with banks and digital money issuers in the largest remittance corridors: US to Latin America, Europe to Africa and the Gulf to Asia. |
 
+## A campaign that follows its own rules
+
+If Wiro lets you put instructions on your money, a pledge should follow them too. On the campaign page you choose an amount, see your founding pass, and split the pledge between the pilot, audits and merchants.
+
+<img src="docs/campaign-en.webp" alt="Campaign page: choosing a pledge changes the founding pass and the bar splits the amount" width="100%" />
+
+It is a concept: the page does not collect pledges or payments.
+
 ## Roadmap
 
 1. **Pilot:** family transfers with rules between the United States and Colombia.
@@ -112,7 +136,12 @@ Gartner added programmable money to its *Hype Cycle for Emerging Technologies* i
 ![i18n](https://img.shields.io/badge/i18n-EN%20%7C%20ES-000000?style=flat-square)
 ![Vercel](https://img.shields.io/badge/Vercel-hosted-000000?style=flat-square&logo=vercel&logoColor=white)
 
-A bilingual site with seven pages and interactive app mockups built in plain HTML and CSS: no images of the app, every screen is live.
+A bilingual site with seven pages and interactive app mockups in plain HTML and CSS, with no component library.
+
+- **One source for the app:** the phones on the home page, the ones in "How it works" and the downloadable images all come from the same component, [`phone.html`](src/app/ui/phone.html).
+- **The split bar:** [`split-bar.ts`](src/app/ui/split-bar.ts) works with mouse, touch and keyboard (arrows, Home and End), and its parts always add up to the total.
+- **The launch video is code:** HTML, Canvas and GSAP, rendered to MP4 with [HyperFrames](https://github.com/heygen-com/hyperframes).
+- **Reduced motion:** if it is on in your system, the background and the reveals stay still.
 
 ## Author
 
@@ -129,7 +158,7 @@ npm install
 npm start          # http://localhost:4200
 ```
 
-The site switches between English and Spanish from the top bar. Video, folder link, campaign goal and team names live in [`src/app/config.ts`](src/app/config.ts).
+The site switches between English and Spanish from the top bar. Videos, folder link, campaign goal and team names live in [`src/app/config.ts`](src/app/config.ts).
 
 <br />
 

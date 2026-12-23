@@ -12,11 +12,19 @@ Dile a tu dinero para qué es. Wiro se encarga de que haga exactamente eso.
 
 <br />
 
-<img src="docs/hero.png" alt="Wiro" width="100%" />
+<a href="https://wiro-web.vercel.app/?lang=es"><img src="docs/split-es.webp" alt="Inicio de Wiro: al arrastrar la barra, los US$500 se reparten entre arriendo, mercado y colegio, y los dos celulares cambian al instante" width="100%" /></a>
+
+<sub>Arrastra la barra en el sitio: los dos celulares cambian en vivo.</sub>
 
 </div>
 
 <br />
+
+## El video
+
+<a href="https://wiro-web.vercel.app/?lang=es#video"><img src="docs/launch-es.webp" alt="Fragmento del video de lanzamiento de Wiro" width="100%" /></a>
+
+48 segundos, en [español](public/video/launch-es.mp4) y en [inglés](public/video/launch-en.mp4). El sitio muestra el del idioma activo y, debajo, el video de campaña del equipo.
 
 ## El problema
 
@@ -50,13 +58,21 @@ Envía dinero a casa y di para qué es cada parte. El arriendo va solo al arrend
 
 <br />
 
+### Intenta romper la regla
+
+La plata del mercado pasa en el supermercado y se rechaza en cualquier otra tienda.
+
+<img src="docs/rule-es.webp" alt="Un pago aprobado en el supermercado y otro rechazado en una tienda en línea" width="100%" />
+
+<br />
+
 <img src="docs/how.png" alt="Enviar dinero con reglas" width="100%" />
 
 <br />
 
 ## La app
 
-<img src="docs/screens.png" alt="Pantallas de la app Wiro" width="100%" />
+<img src="docs/screens-es.png" alt="Pantallas de la app Wiro" width="100%" />
 
 Nueve pantallas cuentan toda la historia, en inglés y en español:
 
@@ -96,6 +112,14 @@ Gartner incluyó el dinero programable en su *Hype Cycle for Emerging Technologi
 | **Comisión a comercios** | Una comisión pequeña que pagan los comercios aliados por cada compra hecha con Wiro. |
 | **Financiación del lanzamiento** | Capital de riesgo y alianzas con bancos y emisores de dinero digital en los corredores de remesas más grandes: Estados Unidos a Latinoamérica, Europa a África y el Golfo a Asia. |
 
+## Una campaña que sigue sus propias reglas
+
+Si Wiro deja ponerle instrucciones a tu plata, un aporte también debería cumplirlas. En la página de campaña eliges cuánto, ves tu pase fundador y repartes el aporte entre piloto, auditorías y comercios.
+
+<img src="docs/campaign-es.webp" alt="Página de campaña: elegir un aporte cambia el pase fundador y la barra reparte el monto" width="100%" />
+
+Es un concepto: la página no recibe aportes ni pagos.
+
 ## Hoja de ruta
 
 1. **Piloto:** envíos familiares con reglas entre Estados Unidos y Colombia.
@@ -111,7 +135,12 @@ Gartner incluyó el dinero programable en su *Hype Cycle for Emerging Technologi
 ![i18n](https://img.shields.io/badge/i18n-EN%20%7C%20ES-000000?style=flat-square)
 ![Vercel](https://img.shields.io/badge/Vercel-publicado-000000?style=flat-square&logo=vercel&logoColor=white)
 
-Un sitio bilingüe con siete páginas y mockups interactivos de la app hechos en HTML y CSS: no hay imágenes de la app, cada pantalla es real.
+Un sitio bilingüe con siete páginas y mockups interactivos de la app hechos en HTML y CSS, sin librerías de componentes.
+
+- **Una sola fuente para la app:** el celular del inicio, el de "Cómo funciona" y las imágenes descargables salen del mismo componente, [`phone.html`](src/app/ui/phone.html).
+- **La barra que reparte:** [`split-bar.ts`](src/app/ui/split-bar.ts) funciona con mouse, dedo y teclado (flechas, Inicio y Fin), y sus partes siempre suman el total.
+- **El video de lanzamiento es código:** HTML, Canvas y GSAP, renderizado a MP4 con [HyperFrames](https://github.com/heygen-com/hyperframes).
+- **Movimiento reducido:** si lo tienes activado en tu equipo, el fondo y las apariciones se quedan quietos.
 
 ## Autor
 
@@ -128,7 +157,7 @@ npm install
 npm start          # http://localhost:4200
 ```
 
-El sitio cambia entre inglés y español desde la barra superior. El video, el enlace a la carpeta, la meta de la campaña y los nombres del equipo están en [`src/app/config.ts`](src/app/config.ts).
+El sitio cambia entre inglés y español desde la barra superior. Los videos, el enlace a la carpeta, la meta de la campaña y los nombres del equipo están en [`src/app/config.ts`](src/app/config.ts).
 
 <br />
 
