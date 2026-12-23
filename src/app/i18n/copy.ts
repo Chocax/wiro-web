@@ -71,6 +71,8 @@ const EN = {
   video: {
     eyebrow: 'Video',
     title: 'See Wiro in action.',
+    launch: 'Wiro launch video',
+    team: 'Our campaign video.',
     pending: 'Our video premieres on November 19.',
     pendingSub: 'Meanwhile, try the app screens below.',
   },
@@ -386,6 +388,8 @@ const ES: Copy = {
   video: {
     eyebrow: 'Video',
     title: 'Mira a Wiro en acción.',
+    launch: 'Video de lanzamiento de Wiro',
+    team: 'Nuestro video de campaña.',
     pending: 'Nuestro video se estrena el 19 de noviembre.',
     pendingSub: 'Mientras tanto, prueba las pantallas de la app más abajo.',
   },

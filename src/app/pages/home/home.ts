@@ -19,6 +19,8 @@ export class Home {
   protected readonly site = SITE;
   protected readonly tones = ['blue', 'purple', 'pink', 'orange', 'blue', 'purple'];
 
+  protected readonly launch = computed(() => SITE.launchVideo[this.l.lang()]);
+
   protected readonly videoUrl = computed(() =>
     SITE.videoEmbedUrl ? this.sanitizer.bypassSecurityTrustResourceUrl(SITE.videoEmbedUrl) : null,
   );

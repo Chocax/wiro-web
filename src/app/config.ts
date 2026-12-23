@@ -2,7 +2,12 @@
  * Ajustes del sitio que el equipo puede cambiar sin tocar el resto del código.
  */
 export const SITE = {
-  /** Video del proyecto, servido desde public/video. */
+  /** Video de lanzamiento: hay uno por idioma y la página muestra el del idioma activo. */
+  launchVideo: {
+    en: { file: 'video/launch-en.mp4', poster: 'video/launch-en.jpg' },
+    es: { file: 'video/launch-es.mp4', poster: 'video/launch-es.jpg' },
+  },
+  /** Video del equipo, servido desde public/video. */
   videoFile: 'video/wiro.mp4',
   videoPoster: 'video/poster.jpg',
   /** Alternativa: enlace de inserción (YouTube: https://www.youtube.com/embed/ID). Si está lleno, se usa en lugar del archivo. */

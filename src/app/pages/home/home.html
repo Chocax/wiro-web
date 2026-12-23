@@ -34,6 +34,10 @@
       <a class="link" routerLink="/how-it-works">{{ c.nav.how }} <app-icon name="chevron" size="14" /></a>
     </div>
     <div class="video" reveal>
+      <video [src]="launch().file" [poster]="launch().poster" controls playsinline preload="metadata" [title]="c.video.launch"></video>
+    </div>
+    <h3 class="h-sub video-sub" reveal>{{ c.video.team }}</h3>
+    <div class="video" reveal>
       @if (videoUrl(); as url) {
         <iframe [src]="url" title="Wiro" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
       } @else if (site.videoFile) {
