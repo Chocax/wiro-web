@@ -26,6 +26,9 @@ export class Phone {
   /** Sin interacción (por ejemplo en el hero). */
   readonly static = input(false);
 
+  /** Cómo se reparte el envío entre arriendo, mercado y colegio, en porcentajes. */
+  readonly split = input<number[]>([50, 30, 20]);
+
   protected readonly released = signal(false);
 
   constructor() {
@@ -37,6 +40,10 @@ export class Phone {
 
   protected go(s: ScreenId) {
     if (!this.static()) this.screen.set(s);
+  }
+
+  protected part(i: number, total: number, cur: 'USD' | 'COP') {
+    return this.l.money((total * this.split()[i]) / 100, cur);
   }
 
   protected m(n: number, cur: 'USD' | 'COP') {

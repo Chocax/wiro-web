@@ -18,7 +18,7 @@
           <div class="app-body">
             <div class="row between mt1">
               <div class="row gap6">
-                <span class="avatar">A</span>
+                <span class="avatar">C</span>
                 <span class="t-strong">{{ a.hi }}</span>
               </div>
               <app-icon name="bell" size="1.5em" />
@@ -76,23 +76,23 @@
               <span class="t-mute sm">{{ a.youSend }}</span>
               <span class="t-xxl">{{ m(500, 'USD') }}</span>
             </div>
-            <div class="splitbar"><i style="flex:250"></i><i style="flex:150"></i><i style="flex:100"></i></div>
+            <div class="splitbar"><i [style.flex-grow]="split()[0]"></i><i [style.flex-grow]="split()[1]"></i><i [style.flex-grow]="split()[2]"></i></div>
             <span class="t-strong mb1 d-block">{{ a.splitTitle }}</span>
             <div class="list">
               <div class="item">
                 <span class="ic-box" data-tone="blue"><app-icon name="house" size="1.3em" /></span>
                 <span class="grow"><span class="t-strong">{{ a.rent }}</span><span class="chip"><app-icon name="lock" size="1em" />{{ a.ruleTo }}: {{ a.landlord }}</span></span>
-                <span class="t-num">{{ m(250, 'USD') }}</span>
+                <span class="t-num">{{ part(0, 500, 'USD') }}</span>
               </div>
               <div class="item">
                 <span class="ic-box" data-tone="orange"><app-icon name="cart" size="1.3em" /></span>
                 <span class="grow"><span class="t-strong">{{ a.groceries }}</span><span class="chip"><app-icon name="lock" size="1em" />{{ a.ruleAt }}: {{ a.supermarkets }}</span></span>
-                <span class="t-num">{{ m(150, 'USD') }}</span>
+                <span class="t-num">{{ part(1, 500, 'USD') }}</span>
               </div>
               <div class="item">
                 <span class="ic-box" data-tone="purple"><app-icon name="school" size="1.3em" /></span>
                 <span class="grow"><span class="t-strong">{{ a.school }}</span><span class="chip"><app-icon name="lock" size="1em" />{{ a.ruleFor }}: {{ a.tuition }}</span></span>
-                <span class="t-num">{{ m(100, 'USD') }}</span>
+                <span class="t-num">{{ part(2, 500, 'USD') }}</span>
               </div>
             </div>
             <div class="addpart"><app-icon name="plus" size="1.2em" />{{ a.addPart }}</div>
@@ -141,17 +141,17 @@
               <div class="item">
                 <span class="ic-box" data-tone="blue"><app-icon name="house" size="1.3em" /></span>
                 <span class="grow"><span class="t-strong">{{ a.rent }}</span><span class="t-mute sm">{{ a.willPayLandlord }}</span></span>
-                <span class="t-num">{{ m(975000, 'COP') }}</span>
+                <span class="t-num">{{ part(0, 1950000, 'COP') }}</span>
               </div>
               <div class="item">
                 <span class="ic-box" data-tone="orange"><app-icon name="cart" size="1.3em" /></span>
                 <span class="grow"><span class="t-strong">{{ a.groceries }}</span><span class="t-mute sm">{{ a.useSupermarket }}</span></span>
-                <span class="t-num">{{ m(585000, 'COP') }}</span>
+                <span class="t-num">{{ part(1, 1950000, 'COP') }}</span>
               </div>
               <div class="item">
                 <span class="ic-box" data-tone="purple"><app-icon name="school" size="1.3em" /></span>
                 <span class="grow"><span class="t-strong">{{ a.school }}</span><span class="t-mute sm">{{ a.goesTuition }}</span></span>
-                <span class="t-num">{{ m(390000, 'COP') }}</span>
+                <span class="t-num">{{ part(2, 1950000, 'COP') }}</span>
               </div>
             </div>
           </div>

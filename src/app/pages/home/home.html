@@ -4,8 +4,7 @@
 <section class="hero">
   <div class="aurora hero-aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap hero-grid">
-    <div class="hero-copy" reveal>
-      <span class="brand-chip"><span class="brand-mark">W</span>{{ c.hero.eyebrow }}</span>
+    <div class="hero-copy">
       <h1 class="display">{{ c.hero.title }}</h1>
       <p class="lead">{{ c.hero.sub }}</p>
       <div class="hero-cta">
@@ -13,16 +12,14 @@
         <button type="button" class="btn btn-ghost" (click)="toVideo()"><app-icon name="play" size="14" />{{ c.hero.watch }}</button>
       </div>
     </div>
-    <div class="hero-phones" reveal>
-      <app-phone class="hp-back" [static]="true" screen="send" />
-      <app-phone class="hp-front" [static]="true" screen="received" />
+    <div class="hero-phones">
+      <app-phone class="hp-back" [static]="true" screen="rule" [split]="split()" />
+      <app-phone class="hp-front" [static]="true" screen="received" [split]="split()" />
     </div>
   </div>
-  <div class="glass-bar">
-    <span class="glass-label">{{ c.hero.glassLabel }}</span>
-    <span class="glass-sep"></span>
-    <span>{{ c.hero.glassGoal }} {{ l.money(site.goalUsd, 'USD') }}</span>
-    <a class="btn btn-buy btn-sm" routerLink="/campaign">{{ c.nav.back }}</a>
+  <div class="wrap hero-split">
+    <p class="hero-split-t">{{ c.hero.splitTitle }}</p>
+    <app-split-bar [parts]="parts()" [total]="500" [label]="c.hero.splitLabel" [(shares)]="split" />
   </div>
 </section>
 
@@ -56,18 +53,23 @@
 <!-- ================= PROBLEMA ================= -->
 <section class="section light">
   <div class="wrap">
-    <div class="narrow" reveal>
-      <span class="eyebrow">{{ c.problem.eyebrow }}</span>
+    <div class="prob-head" reveal>
       <h2 class="h-lg">{{ c.problem.title }}</h2>
       <p class="body-lg">{{ c.problem.body }}</p>
     </div>
-    <div class="stats">
-      @for (s of c.problem.stats; track s.value; let i = $index) {
-        <div class="stat" [attr.data-tone]="['blue', 'pink', 'orange'][i]" reveal>
-          <span class="stat-v grad-text" [style.--len]="s.value.length">{{ s.value }}</span>
-          <span class="stat-l">{{ s.label }}</span>
-        </div>
-      }
+    <div class="facts" reveal>
+      <div class="fact">
+        <span class="fact-v">{{ c.problem.stats[0].value }}</span>
+        <div class="fact-r"><div class="fact-bar full" aria-hidden="true"><i></i></div><p>{{ c.problem.stats[0].label }}</p></div>
+      </div>
+      <div class="fact">
+        <span class="fact-v">{{ c.problem.stats[1].value }}</span>
+        <div class="fact-r"><div class="fact-bar cut" aria-hidden="true"><i></i><b></b></div><p>{{ c.problem.stats[1].label }}. {{ c.problem.cut }}</p></div>
+      </div>
+      <div class="fact">
+        <span class="fact-v">{{ c.problem.stats[2].value }}</span>
+        <div class="fact-r"><div class="fact-bar none" aria-hidden="true"></div><p>{{ c.problem.stats[2].label }}</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -75,14 +77,28 @@
 <!-- ================= IDEA ================= -->
 <section class="section idea">
   <div class="aurora idea-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="wrap narrow center" reveal>
-    <span class="eyebrow tone-text">{{ c.idea.eyebrow }}</span>
-    <h2 class="display-2">{{ c.idea.title }}</h2>
-    <p class="body-lg muted-2">{{ c.idea.body }}</p>
-    <div class="badge-row">
-      <span class="rule-tag" data-tone="blue"><span class="tone-dot"><app-icon name="house" size="14" /></span>{{ c.app.rent }}<app-icon name="chevron" size="14" />{{ c.app.landlord }}</span>
-      <span class="rule-tag" data-tone="orange"><span class="tone-dot"><app-icon name="cart" size="14" /></span>{{ c.app.groceries }}<app-icon name="chevron" size="14" />{{ c.app.supermarkets }}</span>
-      <span class="rule-tag" data-tone="purple"><span class="tone-dot"><app-icon name="school" size="14" /></span>{{ c.app.school }}<app-icon name="chevron" size="14" />{{ c.app.tuition }}</span>
+  <div class="wrap idea-grid">
+    <div reveal>
+      <h2 class="display-2">{{ c.idea.title }}</h2>
+      <p class="body-lg muted-2">{{ c.idea.body }}</p>
+    </div>
+    <div class="try" reveal>
+      <p class="try-t"><span class="tone-tile" data-tone="orange"><app-icon name="cart" size="22" /></span>{{ c.idea.tryTitle }}</p>
+      <div class="try-opts">
+        @for (s of shops(); track s.name; let i = $index) {
+          <button type="button" class="try-opt" [class.on]="shop() === i" [attr.aria-pressed]="shop() === i" (click)="shop.set(i)">
+            <app-icon [name]="s.icon" size="20" /><span>{{ s.name }}</span><b>{{ l.money(s.price, 'COP') }}</b>
+          </button>
+        }
+      </div>
+      <div aria-live="polite">
+        @for (s of [shops()[shop()]]; track s.name) {
+          <div class="try-res" [class.ok]="s.ok">
+            <span class="try-ic"><app-icon [name]="s.ok ? 'check' : 'ban'" size="28" [stroke]="2" /></span>
+            <span><strong>{{ s.ok ? c.app.approved : c.app.declined }}</strong>{{ s.ok ? c.idea.okWhy : c.idea.noWhy }}</span>
+          </div>
+        }
+      </div>
     </div>
   </div>
 </section>
@@ -90,19 +106,28 @@
 <!-- ================= EXPLORA ================= -->
 <section class="section explore-sec">
   <div class="wrap">
-    <div class="sec-head" reveal>
-      <span class="eyebrow">{{ c.explore.eyebrow }}</span>
-      <h2 class="h-lg mw-l">{{ c.explore.title }}</h2>
-    </div>
-    <div class="explore">
-      @for (x of c.explore.cards; track x.route; let i = $index) {
-        <a class="explore-card" [routerLink]="x.route" [attr.data-tone]="tones[i]" reveal>
-          <span class="tone-tile"><app-icon [name]="x.icon" size="22" /></span>
-          <span class="explore-t">{{ x.title }}</span>
-          <span class="explore-b">{{ x.body }}</span>
-          <span class="explore-go"><app-icon name="chevron" size="18" [stroke]="2" /></span>
-        </a>
-      }
+    <h2 class="h-lg mw-l sec-head" reveal>{{ c.explore.title }}</h2>
+    <div class="bento">
+      <a class="bento-c b-how" routerLink="/how-it-works" data-tone="blue">
+        <span class="bento-x"><strong>{{ c.explore.cards[0].title }}</strong>{{ c.explore.cards[0].body }}</span>
+        <app-phone [static]="true" screen="send" aria-hidden="true" />
+      </a>
+      <a class="bento-c b-tech" routerLink="/technology" data-tone="purple">
+        <svg viewBox="0 0 320 120" fill="none" aria-hidden="true"><path d="M4 112C40 110 46 6 82 6s38 88 74 88 52-42 160-46" stroke="url(#bg)" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="66" r="8" fill="#fff"/><defs><linearGradient id="bg" x1="0" x2="320" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#0090f7"/><stop offset=".33" stop-color="#ba62fc"/><stop offset=".66" stop-color="#f2416b"/><stop offset="1" stop-color="#f55600"/></linearGradient></defs></svg>
+        <span class="bento-x"><strong>{{ c.explore.cards[1].title }}</strong>{{ c.explore.cards[1].body }}</span>
+      </a>
+      <a class="bento-c b-biz" routerLink="/business" data-tone="pink">
+        <span class="bento-list" aria-hidden="true">@for (x of c.model.corridors; track x) {<i>{{ x }}</i>}</span>
+        <span class="bento-x"><strong>{{ c.explore.cards[2].title }}</strong>{{ c.explore.cards[2].body }}</span>
+      </a>
+      <a class="bento-c b-scr" routerLink="/screens" data-tone="orange">
+        <span class="bento-x"><strong>{{ c.explore.cards[4].title }}</strong>{{ c.explore.cards[4].body }}</span>
+        <span class="bento-fan" aria-hidden="true"><app-phone [static]="true" screen="goal" /><app-phone [static]="true" screen="pockets" /></span>
+      </a>
+      <a class="bento-c b-team" routerLink="/team" data-tone="purple">
+        <span class="bento-av" aria-hidden="true">@for (n of site.team; track n; let i = $index) {<i [attr.data-tone]="tones[i]">{{ initials(n) }}</i>}</span>
+        <span class="bento-x"><strong>{{ c.explore.cards[5].title }}</strong>{{ c.explore.cards[5].body }}</span>
+      </a>
     </div>
   </div>
 </section>
