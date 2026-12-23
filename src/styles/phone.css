@@ -205,7 +205,7 @@
 .to { display: flex; justify-content: space-between; align-items: center; padding: 0.75em 0.9em; background: var(--color-charcoal); border-radius: 1.1em; }
 .amount { display: flex; flex-direction: column; align-items: center; gap: 0.25em; margin: 1.2em 0 0.9em; }
 .splitbar { display: flex; gap: 0.25em; height: 0.45em; margin-bottom: 1.1em; }
-.splitbar > i { border-radius: 99em; background: var(--color-silk); }
+.splitbar > i { flex: 1 1 0; border-radius: 99em; background: var(--color-silk); }
 .splitbar > i:nth-child(2) { opacity: 0.6; }
 .splitbar > i:nth-child(3) { opacity: 0.32; }
 .addpart { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin-top: 0.7em; color: var(--color-link-blue); font-size: 0.9em; }
